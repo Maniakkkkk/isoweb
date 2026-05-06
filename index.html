@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>ISO-MET AG – Bauabdichtungen Zürich</title>
+<link rel="icon" type="image/png" href="Favicon.png"/>
+<link rel="shortcut icon" type="image/png" href="Favicon.png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --white:#fff;
+  --blue:#3d87b5;
+  --blue-dark:#2a6490;
+  --blue-light:#eaf4fb;
+  --grey:#64748b;
+  --grey-light:#e8edf2;
+  --grey-mid:#94a3b8;
+  --navy:#0f2234;
+  --navy2:#162d42;
+  --text:#1e293b;
+  --ease:cubic-bezier(.25,.46,.45,.94);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--white);color:var(--text);overflow-x:hidden;line-height:1.6;font-size:15px}
+h1,h2,h3{font-family:'Bebas Neue',sans-serif;line-height:1.05;letter-spacing:.02em}
+h4,h5,h6{font-family:'Inter',sans-serif;font-weight:700}
+a{text-decoration:none}
+img{max-width:100%;height:auto;display:block}
+svg{display:inline-block;vertical-align:middle;flex-shrink:0}
+button{font-family:'Inter',sans-serif}
+
+/* ── LOGO IMAGES ── */
+.nav-logo-img{height:48px;width:auto;display:block;object-fit:contain}
+.footer-logo-img{height:52px;width:auto;display:block;object-fit:contain;margin-bottom:16px}
+.loader-logo-img{height:72px;width:auto;display:block;object-fit:contain}
+#loader{position:fixed;inset:0;background:var(--navy);z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1.2rem;transition:opacity .8s,visibility .8s}
+#loader.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.ld-logo{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:#fff;letter-spacing:.12em}
+.ld-logo span{color:var(--blue)}
+.ld-bar{width:180px;height:2px;background:rgba(255,255,255,.1);overflow:hidden}
+.ld-fill{height:100%;width:0;background:var(--blue);animation:ldFill 1.6s var(--ease) forwards}
+@keyframes ldFill{to{width:100%}}
+
+/* ── NAV ── */
+nav{position:sticky;top:0;z-index:1000;background:var(--white);border-bottom:2px solid var(--navy)}
+nav.scrolled{box-shadow:0 4px 20px rgba(15,34,52,.1)}
+.nav-inner{max-width:1280px;margin:auto;padding:0 32px;height:68px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:32px}
+.nav-logo{display:flex;align-items:center;text-decoration:none;flex-shrink:0}
+.nav-logo span{color:var(--blue)}
+.nav-links{display:flex;align-items:center;justify-content:center;gap:2px;list-style:none}
+.nav-links li{position:relative}
+.nav-links a{font-size:13px;font-weight:600;color:var(--text);padding:8px 14px;display:block;letter-spacing:.04em;text-transform:uppercase;transition:color .2s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:4px;left:14px;right:14px;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
+.nav-links a:hover{color:var(--blue)}
+.nav-links a:hover::after{transform:scaleX(1)}
+/* Dropdown - fixed gap with padding bridge */
+.has-drop>a{padding-right:20px}
+.has-drop>a::before{content:'';position:absolute;right:8px;top:50%;width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-65%) rotate(45deg);transition:transform .25s}
+.has-drop:hover>a::before{transform:translateY(-30%) rotate(-135deg)}
+.dropdown{position:absolute;top:100%;left:50%;transform:translateX(-50%);background:var(--white);border:2px solid var(--navy);min-width:210px;list-style:none;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,visibility .2s;z-index:10;padding-top:8px}
+.dropdown::before{content:'';display:block;height:8px;margin-top:-8px}
+.has-drop:hover .dropdown{opacity:1;visibility:visible;pointer-events:auto}
+.dropdown li a{display:block;padding:10px 16px;font-size:12.5px;font-weight:600;color:var(--text);text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--grey-light);transition:background .15s,color .15s}
+.dropdown li:last-child a{border-bottom:none}
+.dropdown li a:hover{background:var(--blue);color:#fff}
+.dropdown li a::after{display:none}
+.nav-cta a{background:var(--navy);color:#fff;font-size:12.5px;font-weight:700;padding:10px 22px;letter-spacing:.08em;text-transform:uppercase;transition:background .2s;display:block;white-space:nowrap}
+.nav-cta a:hover{background:var(--blue)}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+.burger span{display:block;width:24px;height:2px;background:var(--navy);transition:.3s}
+.mob-menu{display:none;position:fixed;inset:0;top:68px;background:var(--white);z-index:999;flex-direction:column;padding:24px;gap:2px;overflow-y:auto;border-top:2px solid var(--navy)}
+.mob-menu.open{display:flex}
+.mob-menu a{font-size:1rem;font-weight:700;color:var(--text);padding:14px 16px;border-bottom:1px solid var(--grey-light);text-transform:uppercase;letter-spacing:.06em;transition:color .2s}
+.mob-menu a:hover{color:var(--blue)}
+
+/* ── HERO ── */
+.hero{min-height:90vh;position:relative;display:flex;align-items:center;overflow:hidden;background:var(--navy)}
+.hero-bg{position:absolute;inset:0;background-image:url('Heroimage.png');background-size:cover;background-position:center;transform:scale(1.04);animation:heroZoom 12s ease forwards;opacity:.55}
+@keyframes heroZoom{to{transform:scale(1)}}
+.hero-inner{max-width:1280px;margin:auto;padding:100px 32px 80px;position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.hero-label{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);margin-bottom:20px}
+.hero h1{font-size:clamp(3.5rem,7vw,6.5rem);color:#fff;margin-bottom:16px;line-height:.95}
+.hero h1 em{color:var(--blue);font-style:normal;display:block}
+.hero-sub{font-size:15px;color:rgba(255,255,255,.65);max-width:440px;margin-bottom:32px;line-height:1.75}
+.hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:40px}
+.btn-primary{background:var(--blue);color:#fff;padding:14px 30px;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;transition:background .2s,transform .2s;display:inline-block}
+.btn-primary:hover{background:var(--blue-dark);transform:translateY(-2px)}
+.btn-outline-white{border:2px solid rgba(255,255,255,.45);color:#fff;padding:14px 30px;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;transition:border-color .2s,background .2s;display:inline-block}
+.btn-outline-white:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.hero-phone{display:flex;align-items:center;gap:12px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12)}
+.hero-phone-label{font-size:10.5px;font-weight:700;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.12em}
+.hero-phone-num{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:#fff;letter-spacing:.06em;line-height:1}
+.hero-phone-num a{color:#fff;transition:color .2s}
+.hero-phone-num a:hover{color:var(--blue)}
+.hero-side{display:flex;flex-direction:column;gap:14px}
+.hero-stat-card{position:relative;background:linear-gradient(135deg,rgba(255,235,230,.13) 0%,rgba(255,255,255,.09) 100%);border:1px solid rgba(255,200,185,.18);backdrop-filter:blur(16px);padding:22px 24px 26px;display:grid;grid-template-columns:48px 1fr;gap:0 16px;align-items:center;overflow:hidden;cursor:default;transition:background .4s,border-color .4s,transform .4s,box-shadow .4s}
+.hero-stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--blue),#9ecfe8);transform:scaleX(0);transform-origin:left;transition:transform .55s var(--ease-out)}
+.hero-stat-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(61,135,181,.07) 0%,transparent 65%);opacity:0;transition:opacity .4s}
+.hero-stat-card:hover{background:rgba(255,255,255,.08);border-color:rgba(61,135,181,.35);transform:translateX(-6px);box-shadow:-6px 0 28px rgba(61,135,181,.18)}
+.hero-stat-card:hover::before,.hero-stat-card.in-view::before{transform:scaleX(1)}
+.hero-stat-card:hover::after{opacity:1}
+.hsc-icon{width:48px;height:48px;background:rgba(61,135,181,.12);border:1px solid rgba(61,135,181,.2);display:flex;align-items:center;justify-content:center;color:var(--blue);flex-shrink:0;position:relative;z-index:1;transition:background .3s,border-color .3s,transform .3s;align-self:center}
+.hero-stat-card:hover .hsc-icon{background:rgba(61,135,181,.22);border-color:rgba(61,135,181,.5);transform:scale(1.08)}
+.hsc-icon svg{transition:transform .3s}
+.hero-stat-card:hover .hsc-icon svg{transform:scale(1.1)}
+.hsc-body{position:relative;z-index:1}
+.hsc-num{font-family:'Bebas Neue',sans-serif;font-size:3.4rem;color:#fff;line-height:1;letter-spacing:.02em;display:flex;align-items:baseline;gap:1px}
+.hsc-num .hsc-sfx{font-size:1.6rem;color:var(--blue);transition:color .3s}
+.hero-stat-card:hover .hsc-sfx{color:#9ecfe8}
+.hsc-text .t{font-weight:700;font-size:13px;color:#fff;margin-top:5px;letter-spacing:.02em}
+.hsc-text .s{font-size:11.5px;color:rgba(255,255,255,.38);margin-top:3px;letter-spacing:.01em}
+.hsc-bar{position:absolute;bottom:0;left:0;right:0;height:2px;background:rgba(255,255,255,.04)}
+.hsc-bar-fill{height:100%;width:0;background:linear-gradient(90deg,var(--blue) 0%,rgba(61,135,181,.3) 100%);transition:width 1.8s var(--ease-out)}
+.hero-stat-card.in-view .hsc-bar-fill{width:100%}
+@keyframes iconPulse{0%,100%{box-shadow:0 0 0 0 rgba(61,135,181,.4)}60%{box-shadow:0 0 0 8px rgba(61,135,181,0)}}
+.hero-stat-card.in-view .hsc-icon{animation:iconPulse 2s ease-out .8s 1}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.hero-content{opacity:0;animation:fadeUp .8s .3s var(--ease) forwards}
+.hero-side{opacity:0;animation:fadeUp .8s .6s var(--ease) forwards}
+
+/* ── SERVICES STRIP ── */
+.svc-strip{background:var(--navy);border-top:3px solid var(--blue);overflow:hidden;position:relative}
+.svc-strip::before,.svc-strip::after{content:'';position:absolute;top:0;bottom:0;width:80px;z-index:2;pointer-events:none}
+.svc-strip::before{left:0;background:linear-gradient(to right,var(--navy),transparent)}
+.svc-strip::after{right:0;background:linear-gradient(to left,var(--navy),transparent)}
+.svc-strip-inner{display:flex;width:max-content;animation:svcScroll 22s linear infinite}
+.svc-strip-inner:hover{animation-play-state:paused}
+@keyframes svcScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.svc-strip-item{display:flex;align-items:center;gap:10px;padding:18px 32px;color:rgba(255,255,255,.5);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;white-space:nowrap;cursor:pointer;transition:color .2s;flex-shrink:0}
+.svc-strip-item svg{color:var(--blue);opacity:.6;transition:opacity .2s,transform .2s}
+.svc-strip-item:hover{color:#fff}
+.svc-strip-item:hover svg{opacity:1;transform:scale(1.2)}
+.svc-strip-sep{display:flex;align-items:center;color:var(--blue);opacity:.35;font-size:18px;flex-shrink:0;padding:0 4px;user-select:none}
+/* ── REFERENZEN ── */
+.referenzen{background:#f8fafc;padding:90px 32px}
+.ref-inner{max-width:1280px;margin:auto}
+.ref-head{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:64px}
+.ref-head p{color:var(--grey);font-size:15px;line-height:1.75}
+.ref-grid{display:flex;flex-direction:column;gap:2px;margin-bottom:56px}
+.ref-card{background:var(--white);padding:22px 36px;display:flex;align-items:center;gap:28px;border:1px solid var(--grey-light);border-left:4px solid transparent;position:relative;overflow:hidden;cursor:default;transition:border-color .3s,border-left-color .35s,background .3s,transform .3s,box-shadow .3s}
+.ref-card:hover{border-left-color:var(--blue);background:linear-gradient(to right,rgba(234,244,251,.9) 0%,var(--white) 45%);transform:translateX(7px);box-shadow:8px 0 40px rgba(61,135,181,.13)}
+.ref-card-num{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--blue);letter-spacing:.25em;opacity:.45;min-width:28px;flex-shrink:0}
+.ref-badge{width:52px;height:52px;background:var(--navy);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:#fff;letter-spacing:.04em;flex-shrink:0;transition:background .3s}
+.ref-card:hover .ref-badge{background:var(--blue)}
+.ref-main{flex:1;min-width:0}
+.ref-name{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--navy);line-height:1;margin-bottom:5px}
+.ref-city{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--grey-mid)}
+.ref-city svg{color:var(--blue);flex-shrink:0}
+.ref-tags{display:flex;gap:6px;flex-shrink:0;flex-wrap:nowrap}
+.ref-tag{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--blue);background:var(--blue-light);padding:5px 12px;border:1px solid rgba(61,135,181,.2);white-space:nowrap}
+.ref-card:hover .ref-tag{background:rgba(61,135,181,.18)}
+/* ref card slide-from-side reveal */
+.ref-card.reveal{opacity:0;transform:translateX(-70px);transition:opacity .65s var(--ease-out),transform .65s var(--ease-out)}
+.ref-card.reveal.visible{opacity:1;transform:translateX(0)}
+.ref-card.reveal.rd2,.ref-card.reveal.rd4,.ref-card.reveal.rd6{transform:translateX(70px)}
+.ref-card.reveal.rd2.visible,.ref-card.reveal.rd4.visible,.ref-card.reveal.rd6.visible{transform:translateX(0)}
+/* watermark */
+.ref-watermark{position:absolute;right:20px;top:50%;transform:translateY(-50%);font-family:'Bebas Neue',sans-serif;font-size:5.5rem;color:var(--navy);opacity:.04;line-height:1;pointer-events:none;user-select:none;letter-spacing:.04em;transition:opacity .35s}
+.ref-card:hover .ref-watermark{opacity:.09}
+/* graph / bar chart */
+.ref-chart{background:var(--navy);padding:40px 48px;display:grid;grid-template-columns:1fr 2fr;gap:48px;align-items:center}
+.ref-chart-title{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:#fff;line-height:1.05}
+.ref-chart-title em{color:var(--blue);font-style:normal;display:block}
+.ref-chart-sub{font-size:13px;color:rgba(255,255,255,.4);margin-top:10px;line-height:1.6}
+.ref-bars{display:flex;flex-direction:column;gap:18px}
+.ref-bar-row{display:grid;grid-template-columns:160px 1fr 40px;align-items:center;gap:16px}
+.ref-bar-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.55);text-align:right}
+.ref-bar-track{height:6px;background:rgba(255,255,255,.07);overflow:hidden;position:relative}
+.ref-bar-fill{height:100%;width:0;background:linear-gradient(90deg,var(--blue),#9ecfe8);transition:width 1.4s var(--ease-out);border-radius:0}
+.ref-bar-val{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--blue);letter-spacing:.04em}
+@media(max-width:900px){
+  .ref-head{grid-template-columns:1fr;gap:24px;margin-bottom:40px}
+  .ref-chart{grid-template-columns:1fr;padding:32px 28px;gap:28px}
+  .ref-bar-row{grid-template-columns:110px 1fr 36px;gap:12px}
+}
+
+/* ── SECTION HELPERS ── */
+.section{padding:90px 32px}
+.section-inner{max-width:1280px;margin:auto}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);margin-bottom:14px}
+.big-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.4rem,4vw,4rem);color:var(--navy);line-height:1}
+.big-title em{color:var(--blue);font-style:normal}
+.section-p{color:var(--grey);font-size:15px;line-height:1.75;max-width:520px}
+.divider-v{width:3px;height:48px;background:var(--blue)}
+
+/* ── SHOWCASE LOOP ── */
+.showcase{background:var(--navy);padding:90px 0;position:relative;overflow:hidden}
+.showcase-orbs{position:absolute;inset:0;pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.2}
+.orb1{width:600px;height:600px;background:var(--blue);top:-200px;left:-100px;animation:orbPulse 10s ease-in-out infinite}
+.orb2{width:400px;height:400px;background:#1a5f8a;bottom:-100px;right:5%;animation:orbPulse 14s ease-in-out infinite reverse}
+@keyframes orbPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+.showcase-head{padding:0 32px;max-width:1280px;margin:0 auto 48px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;position:relative;z-index:1}
+.showcase-head .big-title{color:#fff}
+.showcase-head .big-title em{color:var(--blue)}
+.showcase-track-wrap{overflow:hidden;position:relative;z-index:1}
+.showcase-track{display:flex;gap:16px;width:max-content;animation:loopScroll 36s linear infinite;padding:4px 32px}
+.showcase-track-wrap:hover .showcase-track{animation-play-state:paused}
+@keyframes loopScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.sc-card{width:300px;flex-shrink:0;position:relative;overflow:hidden;cursor:pointer}
+.sc-card-img{width:100%;height:380px;object-fit:cover;display:block;transition:transform .6s var(--ease);filter:brightness(.75)}
+.sc-card:hover .sc-card-img{transform:scale(1.06);filter:brightness(.5)}
+.sc-card-body{position:absolute;bottom:0;left:0;right:0;padding:24px 20px;background:linear-gradient(to top,rgba(10,22,34,.95) 0%,transparent 100%)}
+.sc-card-num{font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);margin-bottom:4px}
+.sc-card-title{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:#fff;line-height:1.05;margin-bottom:8px}
+.sc-card-desc{font-size:13px;color:rgba(255,255,255,.55);line-height:1.55;max-height:0;overflow:hidden;transition:max-height .45s var(--ease),opacity .45s;opacity:0}
+.sc-card:hover .sc-card-desc{max-height:64px;opacity:1}
+.sc-card-cta{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--blue);margin-top:10px;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
+.sc-card:hover .sc-card-cta{opacity:1;transform:translateY(0)}
+
+/* ── ABOUT ── */
+.about{background:var(--white)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-img-wrap{position:relative}
+.about-img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.about-badge{position:absolute;bottom:32px;right:-24px;background:var(--blue);color:#fff;padding:24px 28px;text-align:center}
+.about-badge .n{font-family:'Bebas Neue',sans-serif;font-size:3.2rem;display:block;line-height:1}
+.about-badge .l{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.about-badge2{position:absolute;top:32px;left:-24px;background:var(--navy);color:#fff;padding:18px 22px;display:flex;align-items:center;gap:12px}
+.ab2-icon{width:40px;height:40px;background:rgba(61,135,181,.25);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--blue)}
+.ab2-text .t{font-weight:700;font-size:13px}
+.ab2-text .s{font-size:11.5px;color:rgba(255,255,255,.5);margin-top:1px}
+.about-content .big-title{margin-bottom:1.2rem}
+.about-content .big-title em{display:block}
+.about-content p{color:var(--grey);font-size:15px;margin-bottom:1rem;line-height:1.75}
+.about-pillars{display:flex;flex-direction:column;gap:0;margin-top:28px}
+.pillar{display:flex;align-items:flex-start;gap:16px;padding:18px 0;border-top:1px solid var(--grey-light)}
+.pillar:last-child{border-bottom:1px solid var(--grey-light)}
+.pillar-num{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--blue);min-width:36px;line-height:1;padding-top:2px}
+.pillar-text .pt{font-weight:700;font-size:14.5px;color:var(--navy);margin-bottom:3px}
+.pillar-text .ps{font-size:13px;color:var(--grey)}
+
+/* ── SERVICES CARDS ── */
+.services{background:#f8fafc}
+.services-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:56px;flex-wrap:wrap}
+.view-all{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--blue);border-bottom:2px solid var(--blue);padding-bottom:2px;transition:gap .2s}
+.view-all:hover{gap:10px}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.svc-card{background:var(--white);padding:32px 28px;border-bottom:3px solid transparent;transition:border-color .25s,transform .25s,box-shadow .25s;position:relative;overflow:hidden}
+.svc-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:0;background:var(--blue);transition:height .35s var(--ease)}
+.svc-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(15,34,52,.1);border-color:var(--blue)}
+.svc-card:hover::before{height:100%}
+.svc-num{font-family:'Bebas Neue',sans-serif;font-size:3.5rem;color:var(--grey-light);line-height:1;margin-bottom:16px;transition:color .25s}
+.svc-card:hover .svc-num{color:var(--blue-light)}
+.svc-icon{width:48px;height:48px;background:var(--blue-light);display:flex;align-items:center;justify-content:center;color:var(--blue);margin-bottom:16px;transition:background .25s,color .25s}
+.svc-card:hover .svc-icon{background:var(--blue);color:#fff}
+.svc-title{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--navy);margin-bottom:10px}
+.svc-desc{font-size:13.5px;color:var(--grey);line-height:1.7;margin-bottom:20px}
+.svc-link{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--blue);transition:gap .2s}
+.svc-link:hover{gap:10px}
+
+/* ── PROCESS ── */
+.process{background:var(--white);border-top:1px solid var(--grey-light)}
+.process-head{text-align:center;margin-bottom:56px}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.process-grid::before{content:'';position:absolute;top:36px;left:12.5%;right:12.5%;height:2px;background:var(--grey-light)}
+.process-step{text-align:center;padding:0 24px;position:relative;z-index:1}
+.ps-bubble{width:72px;height:72px;background:var(--white);border:2px solid var(--grey-light);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;transition:background .3s,border-color .3s;color:var(--grey-mid)}
+.process-step:hover .ps-bubble{background:var(--blue);border-color:var(--blue);color:#fff}
+.ps-title{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--navy);margin-bottom:8px}
+.ps-desc{font-size:13px;color:var(--grey);line-height:1.6}
+
+/* ── PARTNERS ── */
+.partners{background:var(--navy);padding:90px 32px;position:relative}
+.partners::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--blue)}
+.partners-inner{max-width:1280px;margin:auto}
+.partners-head{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:56px}
+.partners-head .big-title{color:#fff;font-size:clamp(2.2rem,4vw,4rem)}
+.partners-head .big-title em{color:var(--blue)}
+.partners-head p{color:rgba(255,255,255,.45);font-size:14px;line-height:1.7}
+.partners-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.06)}
+.p-card{background:var(--navy);padding:40px 36px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:150px;transition:background .3s;position:relative;overflow:hidden;text-decoration:none}
+.p-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.p-card:hover{background:rgba(61,135,181,.08)}
+.p-card:hover::after{transform:scaleX(1)}
+.p-logo{height:40px;display:flex;align-items:center}
+.p-logo img{max-height:40px;max-width:150px;width:auto;object-fit:contain;filter:grayscale(0.2) brightness(1.05);opacity:.9;transition:opacity .3s,filter .3s,transform .3s}
+.p-card:hover .p-logo img{opacity:1;filter:grayscale(0) brightness(1.1);transform:scale(1.05)}
+.p-footer{display:flex;align-items:center;justify-content:space-between}
+.p-name{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.25);transition:color .3s}
+.p-card:hover .p-name{color:rgba(255,255,255,.6)}
+.p-arrow{width:26px;height:26px;border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.2);transition:all .25s}
+.p-card:hover .p-arrow{border-color:var(--blue);color:var(--blue)}
+
+/* ── CTA BANNER ── */
+.cta-banner{background:var(--blue);padding:72px 32px;position:relative;overflow:hidden}
+.cta-banner::before{content:'';position:absolute;top:-60px;right:-60px;width:300px;height:300px;border:1px solid rgba(255,255,255,.1);border-radius:50%}
+.cta-banner::after{content:'';position:absolute;top:-20px;right:-20px;width:180px;height:180px;border:1px solid rgba(255,255,255,.1);border-radius:50%}
+.cta-inner{max-width:1280px;margin:auto;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;position:relative;z-index:1}
+.cta-inner h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.4rem,4vw,4rem);color:#fff;line-height:1}
+.cta-inner p{color:rgba(255,255,255,.75);font-size:15px;margin-top:10px;max-width:600px}
+.cta-actions{display:flex;flex-direction:column;gap:12px;flex-shrink:0}
+.btn-white{background:#fff;color:var(--navy);padding:14px 28px;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;transition:background .2s;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.btn-white:hover{background:var(--blue-light)}
+.btn-ghost-white{border:2px solid rgba(255,255,255,.5);color:#fff;padding:12px 28px;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;transition:border-color .2s;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn-ghost-white:hover{border-color:#fff}
+
+/* ── CONTACT ── */
+.contact{background:#f8fafc}
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;align-items:start}
+.contact-left .big-title{margin-bottom:1rem}
+.contact-left>p{color:var(--grey);font-size:15px;margin-bottom:32px;line-height:1.75}
+.contact-items{display:flex;flex-direction:column;gap:0;margin-bottom:32px}
+.ci{display:flex;align-items:flex-start;gap:14px;padding:16px 0;border-bottom:1px solid var(--grey-light)}
+.ci:first-child{border-top:1px solid var(--grey-light)}
+.ci-icon{width:42px;height:42px;background:var(--blue);display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;transition:background .2s}
+.ci:hover .ci-icon{background:var(--navy)}
+.ci-label{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--grey-mid)}
+.ci-value{font-weight:600;font-size:14.5px;color:var(--navy);margin-top:2px}
+.ci-value a{color:var(--navy);transition:color .2s}
+.ci-value a:hover{color:var(--blue)}
+.map-wrap{aspect-ratio:16/9;overflow:hidden;border:2px solid var(--navy)}
+.map-wrap iframe{width:100%;height:100%;border:0;display:block}
+.contact-form{background:var(--white);border:2px solid var(--navy);padding:36px 32px}
+.contact-form h3{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--navy);margin-bottom:24px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fg{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.fg label{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--grey)}
+.fg input,.fg textarea,.fg select{background:var(--white);border:1.5px solid var(--grey-light);padding:11px 14px;font-family:'Inter',sans-serif;font-size:14px;color:var(--text);outline:none;transition:border-color .2s,box-shadow .2s;width:100%}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(61,135,181,.1)}
+.fg textarea{resize:vertical;min-height:110px}
+.form-btn{width:100%;background:var(--navy);color:#fff;border:none;padding:14px;font-family:'Inter',sans-serif;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .2s;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:4px}
+.form-btn:hover{background:var(--blue)}
+.form-ok{display:none;text-align:center;padding:3rem 1rem}
+.form-ok svg{color:var(--blue);display:block;margin:0 auto 14px}
+.form-ok strong{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--navy);display:block}
+.form-ok span{font-size:14px;color:var(--grey)}
+
+/* ── FOOTER ── */
+footer{background:var(--navy);color:rgba(255,255,255,.5);padding:64px 32px 28px;border-top:3px solid var(--blue)}
+.footer-inner{max-width:1280px;margin:auto}
+.footer-grid{display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.f-brand .logo{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:#fff;letter-spacing:.1em;display:block;margin-bottom:14px}
+.f-brand .logo span{color:var(--blue)}
+.f-brand p{font-size:13.5px;line-height:1.7;max-width:260px}
+.f-col h4{font-size:11px;font-weight:700;color:#fff;letter-spacing:.2em;text-transform:uppercase;margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.08)}
+.f-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.f-col ul li a{font-size:13.5px;color:rgba(255,255,255,.45);display:flex;align-items:center;gap:6px;transition:color .2s}
+.f-col ul li a:hover{color:var(--blue)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.07);padding-top:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;font-size:12.5px}
+.footer-bottom-links{display:flex;gap:20px}
+.footer-bottom a{color:rgba(255,255,255,.35);cursor:pointer;transition:color .2s}
+.footer-bottom a:hover{color:#fff}
+
+/* ── MODALS ── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9000;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px)}
+.modal-overlay.open{display:flex}
+.modal-box{background:#fff;max-width:660px;width:100%;max-height:88vh;overflow-y:auto;box-shadow:0 24px 80px rgba(0,0,0,.3);animation:modalIn .3s var(--ease-out)}
+@keyframes modalIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.modal-head{position:sticky;top:0;background:#fff;border-bottom:2px solid var(--navy);padding:18px 24px;display:flex;align-items:center;justify-content:space-between;z-index:1}
+.modal-head h2{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--navy)}
+.modal-close{background:none;border:none;cursor:pointer;color:var(--grey);padding:4px;transition:color .2s}
+.modal-close:hover{color:var(--navy)}
+.modal-body{padding:28px 24px}
+.modal-body h3{font-weight:700;font-size:14px;color:var(--navy);margin:1.4rem 0 .4rem;text-transform:uppercase;letter-spacing:.06em}
+.modal-body h3:first-child{margin-top:0}
+.modal-body p,.modal-body li{font-size:14px;color:var(--grey);line-height:1.75;margin-bottom:.5rem}
+.modal-body ul{padding-left:1.4rem}
+.modal-body a{color:var(--blue)}
+
+/* ── SCROLL REVEAL ── */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.reveal.visible{opacity:1;transform:none}
+.rd1{transition-delay:.08s}.rd2{transition-delay:.16s}.rd3{transition-delay:.24s}.rd4{transition-delay:.32s}.rd5{transition-delay:.4s}.rd6{transition-delay:.48s}
+
+/* ── TRUST BAR ── */
+.trust-bar{background:var(--white);border-bottom:2px solid var(--navy);padding:16px 32px}
+.trust-inner{max-width:1280px;margin:auto;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:center}
+.trust-item{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--navy)}
+.trust-item svg{color:var(--blue)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:40px}
+  .hero-side{display:none}
+  .about-grid{grid-template-columns:1fr;gap:40px}
+  .about-img-wrap{display:none}
+  .services-grid{grid-template-columns:1fr 1fr}
+  .process-grid{grid-template-columns:1fr 1fr;gap:32px}
+  .process-grid::before{display:none}
+  .partners-grid{grid-template-columns:1fr 1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .partners-head{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:32px}
+  .cta-inner{grid-template-columns:1fr}
+  .cta-actions{flex-direction:row;flex-wrap:wrap}
+  .referenzen{padding:80px 24px}
+  .ref-card{padding:20px 28px;gap:20px}
+}
+@media(max-width:768px){
+  .nav-links,.nav-cta{display:none}
+  .burger{display:flex}
+  .nav-inner{grid-template-columns:1fr auto;padding:0 16px;height:60px}
+  .mob-menu{top:60px}
+  .section{padding:60px 16px}
+  .showcase{padding:60px 0}
+  .partners{padding:60px 16px}
+  .cta-banner{padding:52px 16px}
+  .hero-inner{padding:60px 16px 48px}
+  .hero{min-height:70vh}
+  .hero h1{font-size:3rem}
+  .hero-btns{flex-direction:column}
+  .btn-primary,.btn-outline-white{text-align:center;width:100%}
+  .services-grid{grid-template-columns:1fr}
+  .trust-inner{gap:14px;justify-content:flex-start}
+  .trust-item{font-size:11.5px}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;text-align:center}
+  .footer-bottom-links{justify-content:center}
+  .partners-grid{grid-template-columns:1fr 1fr}
+  .contact-form{padding:24px 16px}
+  .form-row{grid-template-columns:1fr}
+  .map-wrap{aspect-ratio:4/3}
+  .process-grid{grid-template-columns:1fr}
+  .about-badge{right:0;bottom:0}
+  .cta-inner{gap:24px}
+  /* Referenzen mobile */
+  .referenzen{padding:56px 16px}
+  .ref-head{margin-bottom:32px}
+  .ref-grid{margin-bottom:28px}
+  .ref-card{padding:16px 18px;gap:12px}
+  .ref-card-num{display:none}
+  .ref-badge{width:44px;height:44px;font-size:1.15rem}
+  .ref-name{font-size:1.65rem}
+  .ref-city{font-size:10.5px}
+  .ref-chart{padding:24px 20px;gap:20px}
+  .ref-chart-title{font-size:1.8rem}
+  .ref-bar-row{grid-template-columns:88px 1fr 30px;gap:10px}
+  .ref-bar-label{font-size:10.5px;letter-spacing:.03em}
+  /* svc strip keeps its ticker behaviour */
+  .svc-strip-inner{padding:0}
+}
+@media(max-width:480px){
+  .hero h1{font-size:2.4rem}
+  .hero-sub{font-size:14px}
+  .partners-grid{grid-template-columns:1fr}
+  .p-card{padding:28px 20px}
+  /* ref cards: strip to essentials on very small screens */
+  .ref-card{padding:14px 14px;gap:10px}
+  .ref-tags{display:none}
+  .ref-badge{width:40px;height:40px;font-size:1.05rem}
+  .ref-name{font-size:1.4rem}
+  .ref-city{font-size:10px;letter-spacing:.06em}
+  .ref-chart{padding:20px 16px}
+  .ref-bar-row{grid-template-columns:76px 1fr 28px;gap:8px}
+  .ref-bar-label{font-size:10px}
+  .ref-chart-title{font-size:1.6rem}
+  /* hero section compact */
+  .hero{min-height:60vh}
+  .hero-inner{padding:48px 16px 40px}
+  /* services cards */
+  .svc-card{padding:24px 20px}
+  /* process bubbles */
+  .ps-bubble{width:56px;height:56px}
+  /* footer compact */
+  .f-col{margin-bottom:8px}
+  /* showcase card width on narrow */
+  .sc-card{width:240px}
+  .sc-card-img{height:300px}
+  /* contact */
+  .ci{gap:10px}
+  .ci-icon{width:36px;height:36px}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <!-- Logo1.png = full colour logo (light backgrounds) -->
+  <!-- Logo2.png = white/inverted logo (dark backgrounds) -->
+  <!-- Favicon.png = browser tab icon -->
+  <img class="loader-logo-img" src="Logo2.png" alt="ISO-MET AG" onerror="this.style.display='none';document.getElementById('ldFallback').style.display='block'"/>
+  <div class="ld-logo" id="ldFallback" style="display:none">ISO<span>-</span>MET AG</div>
+  <div class="ld-bar"><div class="ld-fill"></div></div>
+</div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="nav-inner">
+    <!-- NAV LOGO: Logo1.png (full colour, for white nav background) -->
+    <a href="#startseite" class="nav-logo" aria-label="ISO-MET AG – Startseite">
+      <img class="nav-logo-img" src="Logo1.png" alt="ISO-MET AG Bauabdichtungen" onerror="this.outerHTML='<span class=\'nav-logo-text\'>ISO<span style=\'color:var(--blue)\'>-MET</span> AG</span>'"/>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#startseite">Startseite</a></li>
+      <li class="has-drop">
+        <a href="#dienstleistungen">Dienstleistungen</a>
+        <ul class="dropdown">
+          <li><a href="#dienstleistungen">Fugenabdichtungen</a></li>
+          <li><a href="#dienstleistungen">Brandabschottung</a></li>
+          <li><a href="#dienstleistungen">Beton-Injektionen</a></li>
+          <li><a href="#dienstleistungen">Combi-Flex</a></li>
+          <li><a href="#dienstleistungen">Dampf- &amp; Wasserfolien</a></li>
+        </ul>
+      </li>
+      <li><a href="#ueber-uns">Über uns</a></li>
+      <li><a href="#partner">Partner</a></li>
+      <li><a href="#referenzen">Referenzen</a></li>
+    </ul>
+    <div class="nav-cta"><a href="#kontakt">Kontakt aufnehmen</a></div>
+    <button class="burger" onclick="toggleMob()" aria-label="Menü"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mob-menu" id="mobMenu">
+  <a href="#startseite" onclick="closeMob()">Startseite</a>
+  <a href="#dienstleistungen" onclick="closeMob()">Dienstleistungen</a>
+  <a href="#ueber-uns" onclick="closeMob()">Über uns</a>
+  <a href="#partner" onclick="closeMob()">Partner</a>
+  <a href="#referenzen" onclick="closeMob()">Referenzen</a>
+  <a href="#kontakt" onclick="closeMob()">Kontakt</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="startseite">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-label">Bauabdichtungen · Schweiz</div>
+      <h1>Professionelle<br>Bau<em>abdichtungen</em></h1>
+      <p class="hero-sub">ISO-MET AG steht für kompetente Bauabdichtungen, nachhaltige Schimmelbekämpfung und zuverlässigen Bautenschutz – seit Jahren bewährt in der ganzen Schweiz.</p>
+      <div class="hero-btns">
+        <a href="#kontakt" class="btn-primary">Jetzt Anfrage stellen</a>
+        <a href="#dienstleistungen" class="btn-outline-white">Unsere Leistungen</a>
+      </div>
+      <div class="hero-phone">
+        <div>
+          <div class="hero-phone-label">Jetzt anrufen</div>
+          <div class="hero-phone-num"><a href="tel:0448363646">044 836 36 46</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-side">
+      <div class="hero-stat-card" data-count="10" data-suffix="+">
+        <div class="hsc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <div class="hsc-body">
+          <div class="hsc-num"><span class="hsc-val">0</span><span class="hsc-sfx">+</span></div>
+          <div class="hsc-text"><div class="t">Jahre Erfahrung</div><div class="s">Bewährt in der ganzen Schweiz</div></div>
+        </div>
+        <div class="hsc-bar"><div class="hsc-bar-fill"></div></div>
+      </div>
+      <div class="hero-stat-card" data-count="500" data-suffix="+">
+        <div class="hsc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+        <div class="hsc-body">
+          <div class="hsc-num"><span class="hsc-val">0</span><span class="hsc-sfx">+</span></div>
+          <div class="hsc-text"><div class="t">Abgeschlossene Projekte</div><div class="s">Neubau &amp; Sanierung</div></div>
+        </div>
+        <div class="hsc-bar"><div class="hsc-bar-fill"></div></div>
+      </div>
+      <div class="hero-stat-card" data-count="100" data-suffix="%">
+        <div class="hsc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="hsc-body">
+          <div class="hsc-num"><span class="hsc-val">0</span><span class="hsc-sfx">%</span></div>
+          <div class="hsc-text"><div class="t">Qualitätsgarantie</div><div class="s">VKF-zertifizierter Fachbetrieb</div></div>
+        </div>
+        <div class="hsc-bar"><div class="hsc-bar-fill"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES STRIP -->
+<div class="svc-strip">
+  <div class="svc-strip-inner">
+    <!-- set 1 -->
+    <div class="svc-strip-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>Fugenabdichtungen</div>
+    <span class="svc-strip-sep">◆</span>
+    <div class="svc-strip-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>Brandabschottung</div>
+    <span class="svc-strip-sep">◆</span>
+    <div class="svc-strip-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>Beton-Injektionen</div>
+    <span class="svc-strip-sep">◆</span>
+    <div class="svc-strip-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="1"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>Combi-Flex</div>
+    <span class="svc-strip-sep">◆</span>
+    <div class="svc-strip-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Dampf- &amp; Wasserfolien</div>
+    <span class="svc-strip-sep">◆</span>
+    <div class="svc-strip-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Schimmelbekämpfung</div>
+    <span class="svc-strip-sep">◆</span>
+    <!-- set 2 (duplicate for seamless loop) -->
+    <div class="svc-strip-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>Fugenabdichtungen</div>
+    <span class="svc-strip-sep">◆</span>
+    <div class="svc-strip-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>Brandabschottung</div>
+    <span class="svc-strip-sep">◆</span>
+    <div class="svc-strip-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>Beton-Injektionen</div>
+    <span class="svc-strip-sep">◆</span>
+    <div class="svc-strip-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="1"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>Combi-Flex</div>
+    <span class="svc-strip-sep">◆</span>
+    <div class="svc-strip-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Dampf- &amp; Wasserfolien</div>
+    <span class="svc-strip-sep">◆</span>
+    <div class="svc-strip-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Schimmelbekämpfung</div>
+    <span class="svc-strip-sep">◆</span>
+  </div>
+</div>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-inner">
+    <div class="trust-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0 1 12 2.944a11.955 11.955 0 0 1-8.618 3.04A12.02 12.02 0 0 0 3 9c0 5.591 3.824 10.29 9 11.622C17.176 19.29 21 14.591 21 9c0-.744-.073-1.47-.208-2.175z"/></svg>VKF-Zertifiziert</div>
+    <div class="trust-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>DIN-Normgerecht</div>
+    <div class="trust-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>Schnelle Reaktionszeit</div>
+    <div class="trust-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Zürich &amp; Umgebung</div>
+    <div class="trust-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Kostenlose Erstberatung</div>
+  </div>
+</div>
+
+<!-- SHOWCASE LOOP -->
+<section class="showcase" id="was-wir-tun">
+  <div class="showcase-orbs"><div class="orb orb1"></div><div class="orb orb2"></div></div>
+  <div class="showcase-head reveal">
+    <div>
+      <div class="eyebrow" style="color:#9ecfe8">Was wir tun</div>
+      <h2 class="big-title" style="color:#fff">Unsere <em>Kernkompetenzen</em></h2>
+    </div>
+    <p style="color:rgba(255,255,255,.45);font-size:14px;max-width:360px;line-height:1.7">Entdecken Sie unsere spezialisierten Leistungen – präzise, normgerecht und nachhaltig ausgeführt.</p>
+  </div>
+  <div class="showcase-track-wrap">
+    <div class="showcase-track">
+      <div class="sc-card"><img class="sc-card-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=600&q=80" alt="Fugenabdichtungen"/><div class="sc-card-body"><div class="sc-card-num">01</div><div class="sc-card-title">Fugen&shy;abdichtungen</div><div class="sc-card-desc">Für alle Fugentypen – Neubau und Renovierung. Schutz vor Wasser, Dampf und Luft.</div><div class="sc-card-cta">Anfrage <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div></div></div>
+      <div class="sc-card"><img class="sc-card-img" src="Fire.png" alt="Brandabschottung"/><div class="sc-card-body"><div class="sc-card-num">02</div><div class="sc-card-title">Brand&shy;abschottung</div><div class="sc-card-desc">VKF-zertifizierter Brandschutz – Beschichtungen, Kompensatoren, Fluchtleitsysteme.</div><div class="sc-card-cta">Anfrage <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div></div></div>
+      <div class="sc-card"><img class="sc-card-img" src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=600&q=80" alt="Beton-Injektionen"/><div class="sc-card-body"><div class="sc-card-num">03</div><div class="sc-card-title">Beton-Injektionen</div><div class="sc-card-desc">Nachhaltige Sanierung von Feuchtigkeitsschäden in Betonbauwerken und Kellern.</div><div class="sc-card-cta">Anfrage <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div></div></div>
+      <div class="sc-card"><img class="sc-card-img" src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=600&q=80" alt="Combi-Flex"/><div class="sc-card-body"><div class="sc-card-num">04</div><div class="sc-card-title">Combi-Flex System</div><div class="sc-card-desc">Flexibles Abdichtungssystem für dynamische Belastungen und komplexe Geometrien.</div><div class="sc-card-cta">Anfrage <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div></div></div>
+      <div class="sc-card"><img class="sc-card-img" src="Dampf.png" alt="Dampf- &amp; Wasserfolien"/><div class="sc-card-body"><div class="sc-card-num">05</div><div class="sc-card-title">Dampf- &amp; Wasserfolien</div><div class="sc-card-desc">Hochwertige Dampfsperren für Keller, Dach und Wände – Schimmelprävention inklusive.</div><div class="sc-card-cta">Anfrage <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div></div></div>
+      <div class="sc-card"><img class="sc-card-img" src="Schimmelbekaempfung.png" alt="Schimmelbekämpfung"/><div class="sc-card-body"><div class="sc-card-num">06</div><div class="sc-card-title">Schimmel&shy;bekämpfung</div><div class="sc-card-desc">Analyse und nachhaltige Beseitigung von Schimmelschäden mit Langzeitschutz.</div><div class="sc-card-cta">Anfrage <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div></div></div>
+      <!-- Duplicates for seamless loop -->
+      <div class="sc-card"><img class="sc-card-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=600&q=80" alt="Fugenabdichtungen"/><div class="sc-card-body"><div class="sc-card-num">01</div><div class="sc-card-title">Fugen&shy;abdichtungen</div><div class="sc-card-desc">Für alle Fugentypen – Neubau und Renovierung.</div><div class="sc-card-cta">Anfrage <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div></div></div>
+      <div class="sc-card"><img class="sc-card-img" src="Fire.png" alt="Brandabschottung"/><div class="sc-card-body"><div class="sc-card-num">02</div><div class="sc-card-title">Brand&shy;abschottung</div><div class="sc-card-desc">VKF-zertifizierter Brandschutz.</div><div class="sc-card-cta">Anfrage <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div></div></div>
+      <div class="sc-card"><img class="sc-card-img" src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=600&q=80" alt="Beton"/><div class="sc-card-body"><div class="sc-card-num">03</div><div class="sc-card-title">Beton-Injektionen</div><div class="sc-card-desc">Nachhaltige Sanierung von Feuchtigkeitsschäden.</div><div class="sc-card-cta">Anfrage <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div></div></div>
+      <div class="sc-card"><img class="sc-card-img" src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=600&q=80" alt="Combi"/><div class="sc-card-body"><div class="sc-card-num">04</div><div class="sc-card-title">Combi-Flex System</div><div class="sc-card-desc">Flexibles Abdichtungssystem.</div><div class="sc-card-cta">Anfrage <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div></div></div>
+      <div class="sc-card"><img class="sc-card-img" src="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=600&q=80" alt="Folien"/><div class="sc-card-body"><div class="sc-card-num">05</div><div class="sc-card-title">Dampf- &amp; Wasserfolien</div><div class="sc-card-desc">Hochwertige Dampfsperren.</div><div class="sc-card-cta">Anfrage <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div></div></div>
+      <div class="sc-card"><img class="sc-card-img" src="Schimmelbekaempfung.png" alt="Schimmelbekämpfung"/><div class="sc-card-body"><div class="sc-card-num">06</div><div class="sc-card-title">Schimmel&shy;bekämpfung</div><div class="sc-card-desc">Analyse und Beseitigung von Schimmelschäden.</div><div class="sc-card-cta">Anfrage <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section about" id="ueber-uns">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-img-wrap reveal">
+        <img class="about-img" src="uberuns.png" alt="ISO-MET AG Fachbetrieb"/>
+        <div class="about-badge"><span class="n">10+</span><span class="l">Jahre Erfahrung</span></div>
+        <div class="about-badge2">
+          <div class="ab2-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0 1 12 2.944a11.955 11.955 0 0 1-8.618 3.04A12.02 12.02 0 0 0 3 9c0 5.591 3.824 10.29 9 11.622C17.176 19.29 21 14.591 21 9c0-.744-.073-1.47-.208-2.175z"/></svg></div>
+          <div class="ab2-text"><div class="t">VKF Zertifiziert</div><div class="s">Zugelassener Fachbetrieb</div></div>
+        </div>
+      </div>
+      <div class="reveal rd2">
+        <div class="eyebrow">Über uns</div>
+        <h2 class="big-title">ISO-MET <em>Bauabdichtungen AG</em></h2>
+        <br>
+        <p>Ihr zuverlässiger Partner für Bauabdichtungen, bei der Beseitigung von Schimmelschäden und Feuchtigkeit. Wir sind als Fachbetrieb im Bereich Bautenschutz auf die Sanierung von Feuchtigkeitsschäden und die nachhaltige Bekämpfung von Schimmel spezialisiert.</p>
+        <p>Unser bewährtes Bautenschutzkonzept gewährleistet eine zuverlässige und planmässige Vorgehensweise – mit vollständiger Dokumentation aller Arbeitsgänge nach DIN und anerkannten Richtlinien.</p>
+        <div class="about-pillars">
+          <div class="pillar"><div class="pillar-num">01</div><div class="pillar-text"><div class="pt">Fundierte Schadensanalyse</div><div class="ps">Genaue Ermittlung der Schadensursache vor jedem Eingriff</div></div></div>
+          <div class="pillar"><div class="pillar-num">02</div><div class="pillar-text"><div class="pt">Hochwertige Materialien</div><div class="ps">Ausschliesslich bewährte Produkte renommierter Hersteller</div></div></div>
+          <div class="pillar"><div class="pillar-num">03</div><div class="pillar-text"><div class="pt">Fachgerechte Ausführung</div><div class="ps">Nach DIN-Richtlinien mit vollständiger Dokumentation</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES CARDS -->
+<section class="section services" id="dienstleistungen" style="padding-top:80px;padding-bottom:80px">
+  <div class="section-inner">
+    <div class="services-head reveal">
+      <div>
+        <div class="eyebrow">Dienstleistungen</div>
+        <h2 class="big-title">Alle Leistungen <em>im Überblick</em></h2>
+      </div>
+      <a href="#kontakt" class="view-all">Alle anfragen <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+    </div>
+    <div class="services-grid">
+      <div class="svc-card reveal rd1">
+        <div class="svc-num">01</div>
+        <div class="svc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+        <div class="svc-title">Fugenabdichtungen</div>
+        <p class="svc-desc">Ob Neubau oder Renovierung – wir bieten für alle Fugentypen die ideale Abdichtungslösung gegen Wasser, Dampf und Luft.</p>
+        <a href="#kontakt" class="svc-link">Anfrage stellen <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+      <div class="svc-card reveal rd2">
+        <div class="svc-num">02</div>
+        <div class="svc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></div>
+        <div class="svc-title">Brandabschottung</div>
+        <p class="svc-desc">Baulicher Brandschutz nach VKF-Norm: Fugensysteme, Brandschutzbeschichtungen, Sonderkonstruktionen und Fluchtleitsysteme.</p>
+        <a href="#kontakt" class="svc-link">Anfrage stellen <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+      <div class="svc-card reveal rd3">
+        <div class="svc-num">03</div>
+        <div class="svc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></div>
+        <div class="svc-title">Beton-Injektionen</div>
+        <p class="svc-desc">Nachhaltige Abdichtung und Sanierung von Betonbauwerken durch professionelle Injektionstechnik – bei minimalem Aufwand.</p>
+        <a href="#kontakt" class="svc-link">Anfrage stellen <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+      <div class="svc-card reveal rd1">
+        <div class="svc-num">04</div>
+        <div class="svc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="1"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div>
+        <div class="svc-title">Combi-Flex</div>
+        <p class="svc-desc">Flexibles Abdichtungssystem für anspruchsvolle Bauprojekte mit dynamischen Belastungen und komplexen geometrischen Anforderungen.</p>
+        <a href="#kontakt" class="svc-link">Anfrage stellen <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+      <div class="svc-card reveal rd2">
+        <div class="svc-num">05</div>
+        <div class="svc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></div>
+        <div class="svc-title">Dampf- &amp; Wasserfolien</div>
+        <p class="svc-desc">Hochwertige Dampfsperren und Wasserfolien zum Schutz vor Kondensation, Feuchtigkeitsschäden und Schimmelbildung.</p>
+        <a href="#kontakt" class="svc-link">Anfrage stellen <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+      <div class="svc-card reveal rd3">
+        <div class="svc-num">06</div>
+        <div class="svc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="svc-title">Schimmelbekämpfung</div>
+        <p class="svc-desc">Fundierte Schadensanalyse und nachhaltige Beseitigung von Schimmelschäden in Wohn- und Kellerräumen mit Langzeitschutz.</p>
+        <a href="#kontakt" class="svc-link">Anfrage stellen <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section process" id="prozess">
+  <div class="section-inner">
+    <div class="process-head reveal">
+      <div class="eyebrow" style="justify-content:center">Unser Vorgehen</div>
+      <h2 class="big-title">So arbeiten <em>wir</em></h2>
+    </div>
+    <div class="process-grid">
+      <div class="process-step reveal rd1">
+        <div class="ps-bubble"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.48 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.29 6.29l1.42-1.42a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+        <div class="ps-title">Kontaktaufnahme</div>
+        <p class="ps-desc">Per Telefon, E-Mail oder Formular. Wir melden uns umgehend zurück.</p>
+      </div>
+      <div class="process-step reveal rd2">
+        <div class="ps-bubble"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div>
+        <div class="ps-title">Kostenlose Analyse</div>
+        <p class="ps-desc">Vor-Ort-Besichtigung und fundierte Schadensanalyse – kostenlos und unverbindlich.</p>
+      </div>
+      <div class="process-step reveal rd3">
+        <div class="ps-bubble"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+        <div class="ps-title">Angebot erhalten</div>
+        <p class="ps-desc">Transparentes, individuelles Angebot auf Basis der Schadensanalyse.</p>
+      </div>
+      <div class="process-step reveal rd4">
+        <div class="ps-bubble"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ps-title">Ausführung</div>
+        <p class="ps-desc">Fachgerechte Umsetzung nach DIN-Norm mit vollständiger Dokumentation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section class="partners" id="partner">
+  <div class="partners-inner">
+    <div class="partners-head reveal">
+      <div>
+        <div class="eyebrow" style="color:#9ecfe8">Partner</div>
+        <h2 class="big-title">Unsere <em>Partner</em></h2>
+        <p>Wir arbeiten mit renommierten Unternehmen der Schweizer Bauwirtschaft zusammen.</p>
+      </div>
+    </div>
+    <div class="partners-grid">
+      <a href="https://www.rothgruppe.ch" target="_blank" rel="noopener" class="p-card reveal rd1">
+        <div class="p-logo"><img src="roth-gruppe-300x78.png" alt="Roth Gruppe"/></div>
+        <div class="p-footer"><span class="p-name">rothgruppe.ch</span><span class="p-arrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span></div>
+      </a>
+      <a href="https://hrs.ch/" target="_blank" rel="noopener" class="p-card reveal rd2">
+        <div class="p-logo"><img src="hrs-300x109.png" alt="HRS"/></div>
+        <div class="p-footer"><span class="p-name">hrs.ch</span><span class="p-arrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span></div>
+      </a>
+      <a href="https://www.buerglerag.ch/" target="_blank" rel="noopener" class="p-card reveal rd3">
+        <div class="p-logo"><img src="buergler.png" alt="Buergler AG"/></div>
+        <div class="p-footer"><span class="p-name">buerglerag.ch</span><span class="p-arrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span></div>
+      </a>
+      <a href="http://www.marvit.ch/" target="_blank" rel="noopener" class="p-card reveal rd4">
+        <div class="p-logo"><img src="marvit-300x92.png" alt="Marvit"/></div>
+        <div class="p-footer"><span class="p-name">marvit.ch</span><span class="p-arrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span></div>
+      </a>
+      <a href="https://www.lolaelektro.ch/" target="_blank" rel="noopener" class="p-card reveal rd5">
+        <div class="p-logo"><img src="lola-elektro-300x66.png" alt="Lola Elektro"/></div>
+        <div class="p-footer"><span class="p-name">lola-elektro.ch</span><span class="p-arrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span></div>
+      </a>
+      <a href="https://www.brunnerstrubpartner.ch/" target="_blank" rel="noopener" class="p-card reveal rd6">
+        <div class="p-logo"><img src="brunner-strub-300x104.png" alt="Brunner Strub"/></div>
+        <div class="p-footer"><span class="p-name">brunnerstrubpartner.ch</span><span class="p-arrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- REFERENZEN -->
+<section class="referenzen" id="referenzen">
+  <div class="ref-inner">
+    <div class="ref-head reveal">
+      <div>
+        <div class="eyebrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg> Referenzen</div>
+        <h2 class="big-title">Unsere <em>Auftraggeber</em></h2>
+      </div>
+      <p>ISO-MET AG arbeitet für führende Unternehmen, öffentliche Institutionen und Großprojekte in der ganzen Schweiz – von der Industrie bis zur Gesundheitsversorgung.</p>
+    </div>
+
+    <div class="ref-grid">
+      <div class="ref-card reveal rd1">
+        <span class="ref-watermark">01</span>
+        <div class="ref-card-num">01</div>
+        <div class="ref-badge">WA</div>
+        <div class="ref-main">
+          <div class="ref-name">Windisch AG</div>
+          <div class="ref-city"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Windisch, Aargau</div>
+        </div>
+        <div class="ref-tags"><span class="ref-tag">Bauabdichtung</span><span class="ref-tag">Sanierung</span></div>
+      </div>
+      <div class="ref-card reveal rd2">
+        <span class="ref-watermark">02</span>
+        <div class="ref-card-num">02</div>
+        <div class="ref-badge">SI</div>
+        <div class="ref-main">
+          <div class="ref-name">Siemens ZH</div>
+          <div class="ref-city"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Zürich</div>
+        </div>
+        <div class="ref-tags"><span class="ref-tag">Brandabschottung</span><span class="ref-tag">Industriebau</span></div>
+      </div>
+      <div class="ref-card reveal rd3">
+        <span class="ref-watermark">03</span>
+        <div class="ref-card-num">03</div>
+        <div class="ref-badge">WI</div>
+        <div class="ref-main">
+          <div class="ref-name">Winterthur</div>
+          <div class="ref-city"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Winterthur</div>
+        </div>
+        <div class="ref-tags"><span class="ref-tag">Fugenabdichtung</span><span class="ref-tag">Neubau</span></div>
+      </div>
+      <div class="ref-card reveal rd4">
+        <span class="ref-watermark">04</span>
+        <div class="ref-card-num">04</div>
+        <div class="ref-badge">FZ</div>
+        <div class="ref-main">
+          <div class="ref-name">Flughafen Zürich</div>
+          <div class="ref-city"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Kloten, Zürich</div>
+        </div>
+        <div class="ref-tags"><span class="ref-tag">Brandschutz</span><span class="ref-tag">Großprojekt</span></div>
+      </div>
+      <div class="ref-card reveal rd5">
+        <span class="ref-watermark">05</span>
+        <div class="ref-card-num">05</div>
+        <div class="ref-badge">SK</div>
+        <div class="ref-main">
+          <div class="ref-name">Schulthess Klinik</div>
+          <div class="ref-city"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Zürich</div>
+        </div>
+        <div class="ref-tags"><span class="ref-tag">Schimmelbekämpfung</span><span class="ref-tag">Sanierung</span></div>
+      </div>
+      <div class="ref-card reveal rd6">
+        <span class="ref-watermark">06</span>
+        <div class="ref-card-num">06</div>
+        <div class="ref-badge">CS</div>
+        <div class="ref-main">
+          <div class="ref-name">CS Zürich</div>
+          <div class="ref-city"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Zürich</div>
+        </div>
+        <div class="ref-tags"><span class="ref-tag">Bautenschutz</span><span class="ref-tag">Renovierung</span></div>
+      </div>
+    </div>
+
+    <div class="ref-chart reveal">
+      <div>
+        <div class="ref-chart-title">Projekte nach <em>Kategorie</em></div>
+        <p class="ref-chart-sub">Verteilung unserer abgeschlossenen Projekte nach Leistungsbereich – basierend auf über 500 Aufträgen.</p>
+      </div>
+      <div class="ref-bars">
+        <div class="ref-bar-row"><span class="ref-bar-label">Bauabdichtung</span><div class="ref-bar-track"><div class="ref-bar-fill" data-width="92"></div></div><span class="ref-bar-val">92%</span></div>
+        <div class="ref-bar-row"><span class="ref-bar-label">Brandschutz</span><div class="ref-bar-track"><div class="ref-bar-fill" data-width="74"></div></div><span class="ref-bar-val">74%</span></div>
+        <div class="ref-bar-row"><span class="ref-bar-label">Schimmel</span><div class="ref-bar-track"><div class="ref-bar-fill" data-width="61"></div></div><span class="ref-bar-val">61%</span></div>
+        <div class="ref-bar-row"><span class="ref-bar-label">Injektionen</span><div class="ref-bar-track"><div class="ref-bar-fill" data-width="48"></div></div><span class="ref-bar-val">48%</span></div>
+        <div class="ref-bar-row"><span class="ref-bar-label">Combi-Flex</span><div class="ref-bar-track"><div class="ref-bar-fill" data-width="35"></div></div><span class="ref-bar-val">35%</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <div class="cta-inner reveal">
+    <div>
+      <h2>Kostenlose Schadensanalyse<br>anfordern</h2>
+      <p>Für eine erste, unverbindliche Analyse vereinbaren wir gerne einen Termin. Rufen Sie uns an oder schreiben Sie uns.</p>
+    </div>
+    <div class="cta-actions">
+      <a href="tel:0448363646" class="btn-white"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.48 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.29 6.29l1.42-1.42a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>044 836 36 46</a>
+      <a href="#kontakt" class="btn-ghost-white">Kontaktformular</a>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section class="section contact" id="kontakt">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="eyebrow">Kontakt</div>
+        <h2 class="big-title contact-left" style="margin-bottom:1rem">Nehmen Sie <em style="color:var(--blue);font-style:normal">Kontakt</em> auf</h2>
+        <p style="color:var(--grey);font-size:15px;margin-bottom:32px;line-height:1.75">Kontaktieren Sie uns für eine kostenlose, unverbindliche Erstberatung. Unser Team steht Ihnen von Montag bis Freitag zur Verfügung.</p>
+        <div class="contact-items">
+          <div class="ci"><div class="ci-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.48 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.29 6.29l1.42-1.42a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><div><div class="ci-label">Telefon</div><div class="ci-value"><a href="tel:0448363646">044 836 36 46</a></div></div></div>
+          <div class="ci"><div class="ci-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div><div class="ci-label">E-Mail</div><div class="ci-value"><a href="mailto:info@iso-met.ch">info@iso-met.ch</a></div></div></div>
+          <div class="ci"><div class="ci-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><div class="ci-label">Adresse</div><div class="ci-value">Lindauerstrasse 31<br>CH-8309 Nürensdorf</div></div></div>
+          <div class="ci"><div class="ci-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div><div class="ci-label">Öffnungszeiten</div><div class="ci-value">Mo – Fr: 08:00 – 17:30 Uhr</div></div></div>
+        </div>
+        <div class="map-wrap">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2695.5!2d8.648!3d47.4445!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4799f53a7583264d%3A0x2a4ca15d4e40d222!2sLindauerstrasse%2031%2C%208309%20N%C3%BCrensdorf%2C%20Switzerland!5e0!3m2!1sde!2sch!4v1700000000000" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="ISO-MET AG Standort"></iframe>
+        </div>
+      </div>
+      <div class="contact-form reveal rd2">
+        <h3>Nachricht senden</h3>
+        <div id="theForm">
+          <div class="form-row">
+            <div class="fg"><label for="fname">Vorname</label><input type="text" id="fname" placeholder="Max"/></div>
+            <div class="fg"><label for="lname">Nachname</label><input type="text" id="lname" placeholder="Mustermann"/></div>
+          </div>
+          <div class="fg"><label for="email">E-Mail-Adresse</label><input type="email" id="email" placeholder="max@example.ch"/></div>
+          <div class="fg"><label for="telefon">Telefon</label><input type="tel" id="telefon" placeholder="044 000 00 00"/></div>
+          <div class="fg"><label for="service">Dienstleistung</label>
+            <select id="service">
+              <option value="">Bitte wählen…</option>
+              <option>Fugenabdichtungen</option>
+              <option>Brandabschottung</option>
+              <option>Beton-Injektionen</option>
+              <option>Combi-Flex</option>
+              <option>Dampf- und Wasserfolien</option>
+              <option>Schimmelbekämpfung</option>
+              <option>Andere</option>
+            </select>
+          </div>
+          <div class="fg"><label for="nachricht">Ihre Nachricht</label><textarea id="nachricht" placeholder="Beschreiben Sie Ihr Anliegen…"></textarea></div>
+          <button class="form-btn" onclick="submitForm()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>Nachricht absenden</button>
+        </div>
+        <div class="form-ok" id="formSuccess">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0 1 12 2.944a11.955 11.955 0 0 1-8.618 3.04A12.02 12.02 0 0 0 3 9c0 5.591 3.824 10.29 9 11.622C17.176 19.29 21 14.591 21 9c0-.744-.073-1.47-.208-2.175z"/></svg>
+          <strong>Vielen Dank!</strong>
+          <span>Wir haben Ihre Nachricht erhalten und melden uns in Kürze.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="f-brand">
+      <!-- FOOTER LOGO: Logo2.png (white/inverted, for dark navy background) -->
+        <img class="footer-logo-img" src="Logo2.png" alt="ISO-MET AG Bauabdichtungen" onerror="this.outerHTML='<span class=\'f-brand-text\' style=\'font-family:Bebas Neue,sans-serif;font-size:2rem;color:#fff;letter-spacing:.1em;display:block;margin-bottom:14px\'>ISO<span style=\'color:var(--blue)\'>-MET</span> AG</span>'"/>
+        <p>ISO-MET Bauabdichtungen AG – Ihr zuverlässiger Partner für Bauabdichtungen, Schimmelbekämpfung und Bautenschutz in der Schweiz.</p>
+      </div>
+      <div class="f-col">
+        <h4>Dienstleistungen</h4>
+        <ul>
+          <li><a href="#dienstleistungen">Fugenabdichtungen</a></li>
+          <li><a href="#dienstleistungen">Brandabschottung</a></li>
+          <li><a href="#dienstleistungen">Beton-Injektionen</a></li>
+          <li><a href="#dienstleistungen">Combi-Flex</a></li>
+          <li><a href="#dienstleistungen">Dampf- &amp; Wasserfolien</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h4>Unternehmen</h4>
+        <ul>
+          <li><a href="#ueber-uns">Über uns</a></li>
+          <li><a href="#partner">Partner</a></li>
+          <li><a href="#referenzen">Referenzen</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h4>Kontakt</h4>
+        <ul>
+          <li><a href="tel:0448363646"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.48 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.29 6.29l1.42-1.42a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>044 836 36 46</a></li>
+          <li><a href="mailto:info@iso-met.ch"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>info@iso-met.ch</a></li>
+          <li><a href="#kontakt"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>CH-8309 Nürensdorf</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ISO-MET Bauabdichtungen AG. Alle Rechte vorbehalten.</span>
+      <div class="footer-bottom-links">
+        <a onclick="openModal('datenschutzModal')">Datenschutz</a>
+        <a onclick="openModal('impressumModal')">Impressum</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- DATENSCHUTZ MODAL -->
+<div class="modal-overlay" id="datenschutzModal" onclick="closeModalOut(event,'datenschutzModal')">
+  <div class="modal-box">
+    <div class="modal-head"><h2>Datenschutzerklärung</h2><button class="modal-close" onclick="closeModal('datenschutzModal')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="modal-body">
+      <h3>1. Verantwortliche Stelle</h3><p>ISO-MET Bauabdichtungen AG · Lindauerstrasse 31 · CH-8309 Nürensdorf · Tel: 044 836 36 46 · E-Mail: info@iso-met.ch</p>
+      <h3>2. Erhebung und Verarbeitung</h3><p>Wir erheben und verarbeiten personenbezogene Daten nur soweit dies zur Erfüllung vertraglicher Pflichten erforderlich ist. Die Daten werden ausschliesslich für die Bearbeitung Ihrer Anfragen verwendet.</p>
+      <h3>3. Kontaktformular</h3><p>Angaben im Kontaktformular (Name, E-Mail, Telefon, Nachricht) werden zur Bearbeitung Ihrer Anfrage gespeichert. Diese Daten geben wir ohne Ihre Einwilligung nicht weiter.</p>
+      <h3>4. Cookies</h3><p>Diese Website verwendet keine Tracking-Cookies. Es werden ausschliesslich technisch notwendige Cookies eingesetzt.</p>
+      <h3>5. Google Maps</h3><p>Diese Website verwendet Google Maps zur Darstellung unseres Standorts. Beim Laden der Karte werden Daten an Google LLC übertragen. Weitere Infos: <a href="https://policies.google.com/privacy" target="_blank">Google Datenschutzrichtlinie</a>.</p>
+      <h3>6. Ihre Rechte</h3><p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung Ihrer Daten. Bitte wenden Sie sich an: info@iso-met.ch</p>
+      <h3>7. Datensicherheit</h3><p>Wir setzen technische und organisatorische Sicherheitsmassnahmen ein, um Ihre Daten gegen unbefugten Zugriff zu schützen.</p>
+    </div>
+  </div>
+</div>
+
+<!-- IMPRESSUM MODAL -->
+<div class="modal-overlay" id="impressumModal" onclick="closeModalOut(event,'impressumModal')">
+  <div class="modal-box">
+    <div class="modal-head"><h2>Impressum</h2><button class="modal-close" onclick="closeModal('impressumModal')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="modal-body">
+      <h3>Firmenbezeichnung</h3><p><strong>ISO-MET Bauabdichtungen AG</strong></p>
+      <h3>Adresse</h3><p>Lindauerstrasse 31 · CH-8309 Nürensdorf · Schweiz</p>
+      <h3>Kontakt</h3><p>Telefon: <a href="tel:0448363646">044 836 36 46</a> · E-Mail: <a href="mailto:info@iso-met.ch">info@iso-met.ch</a> · Web: <a href="https://iso-met.ch">iso-met.ch</a></p>
+      <h3>Rechtsform</h3><p>Aktiengesellschaft (AG) nach Schweizer Recht</p>
+      <h3>Handelsregister</h3><p>UID: CHE-220.143.589 · Handelsregister des Kantons Zürich</p>
+      <h3>Tätigkeitsbereich</h3><p>Ausführung von elastischen Bau- und Fugenabdichtungen aller Art, Brandabschottungen, Beton-Injektionen, Combi-Flex-Abdichtungen, Isolationen und Kernbohrungen.</p>
+      <h3>Haftungsausschluss</h3><p>Trotz sorgfältiger Kontrolle übernehmen wir keine Haftung für die Inhalte externer Links. Für den Inhalt verlinkter Seiten sind ausschliesslich deren Betreiber verantwortlich.</p>
+      <h3>Urheberrecht</h3><p>Die auf dieser Website veröffentlichten Inhalte unterliegen dem Schweizer Urheberrecht. Jede Verwertung bedarf der vorherigen schriftlichen Zustimmung der ISO-MET Bauabdichtungen AG.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+// Loader
+window.addEventListener('load',()=>setTimeout(()=>document.getElementById('loader').classList.add('hidden'),1700));
+
+// Nav
+window.addEventListener('scroll',()=>document.getElementById('mainNav').classList.toggle('scrolled',scrollY>10));
+function toggleMob(){document.getElementById('mobMenu').classList.toggle('open')}
+function closeMob(){document.getElementById('mobMenu').classList.remove('open')}
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  const t=document.querySelector(a.getAttribute('href'));
+  if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}
+}));
+
+// Scroll reveal
+const ro=new IntersectionObserver(entries=>entries.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('visible');ro.unobserve(e.target)}
+}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+
+// Count-up for hero stat cards
+function easeOutExpo(t){return t===1?1:1-Math.pow(2,-10*t)}
+function countUp(card){
+  const target=parseInt(card.dataset.count);
+  const valEl=card.querySelector('.hsc-val');
+  const fill=card.querySelector('.hsc-bar-fill');
+  const dur=2000;const start=performance.now();
+  card.classList.add('in-view');
+  function tick(now){
+    const p=Math.min((now-start)/dur,1);
+    const e=easeOutExpo(p);
+    valEl.textContent=Math.floor(e*target);
+    if(p<1)requestAnimationFrame(tick);
+    else valEl.textContent=target;
+  }
+  requestAnimationFrame(tick);
+  setTimeout(()=>{if(fill)fill.style.width='100%'},80);
+}
+const countObs=new IntersectionObserver(entries=>entries.forEach(e=>{
+  if(e.isIntersecting){countUp(e.target);countObs.unobserve(e.target)}
+}),{threshold:.4});
+document.querySelectorAll('.hero-stat-card[data-count]').forEach(el=>countObs.observe(el));
+
+// Referenzen bar chart animation
+const barObs=new IntersectionObserver(entries=>entries.forEach(e=>{
+  if(e.isIntersecting){
+    e.target.querySelectorAll('.ref-bar-fill').forEach(bar=>{
+      bar.style.width=bar.dataset.width+'%';
+    });
+    barObs.unobserve(e.target);
+  }
+}),{threshold:.3});
+document.querySelectorAll('.ref-chart').forEach(el=>barObs.observe(el));
+
+// Form
+function submitForm(){
+  const fn=document.getElementById('fname').value,em=document.getElementById('email').value;
+  if(!fn||!em){alert('Bitte füllen Sie mindestens Name und E-Mail aus.');return}
+  document.getElementById('theForm').style.display='none';
+  document.getElementById('formSuccess').style.display='block';
+}
+
+// Modals
+function openModal(id){document.getElementById(id).classList.add('open');document.body.style.overflow='hidden'}
+function closeModal(id){document.getElementById(id).classList.remove('open');document.body.style.overflow=''}
+function closeModalOut(e,id){if(e.target.id===id)closeModal(id)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal-overlay.open').forEach(m=>{m.classList.remove('open');document.body.style.overflow=''})});
+</script>
+</body>
+</html>
